@@ -1,0 +1,33 @@
+{% if shop.metafields.my_app.announcement != blank and block.settings.show_announcement %}
+  <div class="my-app-announcement" style="background-color:{{ block.settings.announcement_background_color }}; padding: 10px; text-align: center;">
+    <span style="color:{{ block.settings.announcement_color }}">{{ shop.metafields.my_app.announcement }}</span>
+  </div>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Announcement Bar",
+  "target": "head",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_announcement",
+      "label": "Show Announcement",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "announcement_color",
+      "label": "Announcement Text Color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "announcement_background_color",
+      "label": "Announcement Background Color",
+      "default": "#ffffff"
+    }
+  ]
+}
+{% endschema %}
+
